@@ -1,0 +1,23 @@
+#ifndef TASKS_H
+#define TASKS_H
+
+#include "esp_err.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "freertos/semphr.h"
+#include "esp_log.h"
+
+#include "uart.h"
+#include "encoder.h"
+#include "motor.h"
+#include "pid.h"
+
+#define UART_DELAY 20
+#define PID_PERIOD_MS 10
+
+esp_err_t init_tasks(void);
+
+void uart_task(void *pvParameters);
+void commands_task(void *pvParameters);
+
+#endif
